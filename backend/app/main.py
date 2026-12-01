@@ -7,7 +7,9 @@ from app.api.v1.audit import router as audit_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.company import router as company_router
 from app.api.v1.ingestion import router as ingestion_router
+from app.api.v1.matching import router as matching_router
 from app.api.v1.opportunities import router as opportunities_router
+from app.api.v1.pursuits import router as pursuits_router
 from app.core.config import get_settings
 from app.core.telemetry import setup_telemetry
 
@@ -56,5 +58,7 @@ app.include_router(company_router, prefix=settings.API_V1_PREFIX)
 app.include_router(audit_router, prefix=settings.API_V1_PREFIX)
 app.include_router(ingestion_router, prefix=settings.API_V1_PREFIX)
 app.include_router(opportunities_router, prefix=settings.API_V1_PREFIX)
+app.include_router(matching_router, prefix=settings.API_V1_PREFIX)
+app.include_router(pursuits_router, prefix=settings.API_V1_PREFIX)
 
 setup_telemetry(app)
