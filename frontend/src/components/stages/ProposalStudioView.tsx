@@ -188,15 +188,16 @@ export function ProposalStudioView({
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="Stage 6–7 · Cited Proposal Studio, Approval Lock & Export"
-        subtitle="Draft inline-cited proposal sections, inspect compliance matrix & evaluator checks, lock SHA-256 package, and export DOCX/PDF/XLSX for manual portal submission."
+        eyebrow="Stage 6–7 · Proposal Studio"
+        title="Cited Proposal Drafting, Approval Lock & Export"
+        description="Draft inline-cited proposal sections, inspect compliance matrix & evaluator checks, lock SHA-256 package, and export DOCX/PDF/XLSX for manual portal submission."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {pursuits.length > 0 && (
               <select
                 value={activePursuitId ?? ""}
                 onChange={(e) => onSelectPursuit(e.target.value)}
-                className="rounded-lg border border-border-hairline bg-surface px-3 py-1.5 text-xs text-ink-primary"
+                className="rounded-lg border border-border-default bg-surface px-3 py-1.5 text-xs text-ink-primary"
               >
                 {pursuits.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -214,7 +215,7 @@ export function ProposalStudioView({
               {generating ? "Generating..." : pkg ? "Regenerate Package" : "Generate Cited Proposal"}
             </Button>
             {activePursuitId && (
-              <Button variant="secondary" onClick={() => onProceedToPostSubmission(activePursuitId)}>
+              <Button variant="outline" onClick={() => onProceedToPostSubmission(activePursuitId)}>
                 Post-Submission Tracking →
               </Button>
             )}
@@ -249,12 +250,12 @@ export function ProposalStudioView({
             <KpiTile
               label="Package Status"
               value={pkg.status.toUpperCase()}
-              hint={`Version ${pkg.version_number}`}
+              sub={`Version ${pkg.version_number}`}
             />
             <KpiTile
               label="Evaluator Score"
               value={evalReport?.overall_score_100 ? `${evalReport.overall_score_100}/100` : "—"}
-              hint={evalReport?.ready_for_approval ? "Ready for approval" : "Review checks"}
+              sub={evalReport?.ready_for_approval ? "Ready for approval" : "Review checks"}
             />
             <KpiTile label="Inline Citations" value={String(evalReport?.citation_count ?? 0)} />
             <KpiTile label="Explicit Gaps" value={String(evalReport?.explicit_gap_count ?? 0)} />
@@ -275,8 +276,7 @@ export function ProposalStudioView({
               {(["docx", "pdf", "xlsx"] as const).map((fmt) => (
                 <Button
                   key={fmt}
-                  size="sm"
-                  variant="secondary"
+                  variant="outline"
                   data-testid={`export-${fmt}-btn`}
                   disabled={exportingFmt !== null}
                   onClick={() => handleExport(fmt)}
@@ -305,8 +305,8 @@ export function ProposalStudioView({
                     }}
                     className={`w-full rounded-lg border px-3 py-2 text-left text-xs transition ${
                       active
-                        ? "border-accent-blue bg-sky-50 text-ink-primary font-medium"
-                        : "border-border-hairline bg-surface text-ink-secondary hover:bg-slate-50"
+                        ? "border-[#93C5FD] bg-sky-50 text-ink-primary font-medium"
+                        : "border-border-default bg-surface text-ink-secondary hover:bg-slate-50"
                     }`}
                   >
                     <div>{sec.title}</div>
@@ -324,10 +324,9 @@ export function ProposalStudioView({
                   {pkg.sections_json[activeSectionKey]?.title ?? "Section Editor"}
                 </h2>
                 {isLocked ? (
-                  <Badge tone="success">LOCKED · SHA-256</Badge>
+                  <Badge tone="green">LOCKED · SHA-256</Badge>
                 ) : (
                   <Button
-                    size="sm"
                     onClick={handleSaveSection}
                     disabled={savingSection || !activeSectionKey}
                   >
@@ -340,7 +339,7 @@ export function ProposalStudioView({
                 value={draftContent}
                 disabled={isLocked}
                 onChange={(e) => setDraftContent(e.target.value)}
-                className="w-full rounded-lg border border-border-hairline bg-surface p-3 font-mono text-xs text-ink-primary disabled:bg-slate-50"
+                className="w-full rounded-lg border border-border-default bg-surface p-3 font-mono text-xs text-ink-primary disabled:bg-slate-50"
               />
             </SurfaceCard>
           </div>
@@ -355,13 +354,13 @@ export function ProposalStudioView({
                 {(evalReport?.deterministic_checks ?? []).map((chk, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start justify-between gap-2 rounded-lg border border-border-hairline p-2.5 text-xs"
+                    className="flex items-start justify-between gap-2 rounded-lg border border-border-default p-2.5 text-xs"
                   >
                     <div>
                       <div className="font-medium text-ink-primary">{chk.check_name}</div>
                       <div className="text-ink-muted">{chk.details}</div>
                     </div>
-                    <Badge tone={chk.passed ? "success" : "danger"}>
+                    <Badge tone={chk.passed ? "green" : "red"}>
                       {chk.passed ? "PASS" : "FAIL"}
                     </Badge>
                   </div>
@@ -401,7 +400,7 @@ export function ProposalStudioView({
                     rows={2}
                     value={approvalNotes}
                     onChange={(e) => setApprovalNotes(e.target.value)}
-                    className="w-full rounded border border-border-hairline p-2 text-xs"
+                    className="w-full rounded border border-border-default p-2 text-xs"
                     placeholder="Approval notes..."
                   />
                   <Button

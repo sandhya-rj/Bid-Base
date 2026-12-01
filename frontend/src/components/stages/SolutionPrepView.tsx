@@ -222,15 +222,16 @@ export function SolutionPrepView({
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="Stage 5 · Solution Prep & Exact Decimal Costing"
-        subtitle="Decompose solicitation requirements, map delivery strategies, build WBS, and compute FAR-compliant Decimal pricing."
+        eyebrow="Stage 5 · Solution Prep"
+        title="Requirement Decomposition, WBS & Exact Decimal Costing"
+        description="Decompose solicitation requirements, map delivery strategies, build WBS, and compute FAR-compliant Decimal pricing."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {pursuits.length > 0 && (
               <select
                 value={activePursuitId ?? ""}
                 onChange={(e) => onSelectPursuit(e.target.value)}
-                className="rounded-lg border border-border-hairline bg-surface px-3 py-1.5 text-xs text-ink-primary"
+                className="rounded-lg border border-border-default bg-surface px-3 py-1.5 text-xs text-ink-primary"
               >
                 {pursuits.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -248,7 +249,7 @@ export function SolutionPrepView({
               {decomposing ? "Decomposing..." : "Decompose Requirements"}
             </Button>
             {activePursuitId && (
-              <Button variant="secondary" onClick={() => onProceedToProposal(activePursuitId)}>
+              <Button variant="outline" onClick={() => onProceedToProposal(activePursuitId)}>
                 Proceed to Proposal Studio →
               </Button>
             )}
@@ -301,20 +302,20 @@ export function SolutionPrepView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-border-hairline text-ink-muted">
+                    <tr className="border-b border-border-default text-ink-muted">
                       <th className="py-2 pr-3 font-medium">Code</th>
                       <th className="py-2 pr-3 font-medium">Requirement</th>
                       <th className="py-2 pr-3 font-medium">Strategy</th>
                       <th className="py-2 pr-3 font-medium">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border-hairline">
+                  <tbody className="divide-y divide-border-default">
                     {reqs.map((r) => (
                       <tr key={r.id}>
                         <td className="py-2.5 pr-3 font-mono text-ink-primary whitespace-nowrap">
                           {r.req_code}
                           {r.mandatory && (
-                            <Badge tone="warning" className="ml-1.5">
+                            <Badge tone="orange" className="ml-1.5">
                               M
                             </Badge>
                           )}
@@ -331,7 +332,7 @@ export function SolutionPrepView({
                             onChange={(e) =>
                               handleUpdateReq(r.id, { mapping_strategy: e.target.value })
                             }
-                            className="rounded border border-border-hairline bg-surface px-2 py-1 text-xs"
+                            className="rounded border border-border-default bg-surface px-2 py-1 text-xs"
                           >
                             <option value="existing_capability">existing_capability</option>
                             <option value="new_build">new_build</option>
@@ -344,7 +345,7 @@ export function SolutionPrepView({
                             onChange={(e) =>
                               handleUpdateReq(r.id, { compliance_status: e.target.value })
                             }
-                            className="rounded border border-border-hairline bg-surface px-2 py-1 text-xs"
+                            className="rounded border border-border-default bg-surface px-2 py-1 text-xs"
                           >
                             <option value="COMPLIANT">COMPLIANT</option>
                             <option value="PARTIAL">PARTIAL</option>
@@ -369,8 +370,7 @@ export function SolutionPrepView({
                 </h2>
                 <Button
                   type="button"
-                  size="sm"
-                  variant="secondary"
+                  variant="outline"
                   onClick={() =>
                     setWbsItems((prev) => [
                       ...prev,
@@ -399,7 +399,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="1.1"
-                      className="sm:col-span-2 rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                      className="sm:col-span-2 rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                     />
                     <input
                       value={item.title}
@@ -409,7 +409,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="Work package title"
-                      className="sm:col-span-4 rounded border border-border-hairline px-2 py-1.5 text-xs"
+                      className="sm:col-span-4 rounded border border-border-default px-2 py-1.5 text-xs"
                     />
                     <input
                       value={item.milestone}
@@ -419,7 +419,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="Milestone"
-                      className="sm:col-span-2 rounded border border-border-hairline px-2 py-1.5 text-xs"
+                      className="sm:col-span-2 rounded border border-border-default px-2 py-1.5 text-xs"
                     />
                     <input
                       value={item.owner}
@@ -429,7 +429,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="Owner"
-                      className="sm:col-span-2 rounded border border-border-hairline px-2 py-1.5 text-xs"
+                      className="sm:col-span-2 rounded border border-border-default px-2 py-1.5 text-xs"
                     />
                     <input
                       value={item.estimated_hours}
@@ -441,7 +441,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="Hours"
-                      className="sm:col-span-1 rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                      className="sm:col-span-1 rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                     />
                     <button
                       type="button"
@@ -468,8 +468,7 @@ export function SolutionPrepView({
                 </div>
                 <Button
                   type="button"
-                  size="sm"
-                  variant="secondary"
+                  variant="outline"
                   onClick={() =>
                     setLaborLines((prev) => [
                       ...prev,
@@ -498,7 +497,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="Role"
-                      className="sm:col-span-4 rounded border border-border-hairline px-2 py-1.5 text-xs"
+                      className="sm:col-span-4 rounded border border-border-default px-2 py-1.5 text-xs"
                     />
                     <input
                       value={line.hours}
@@ -508,7 +507,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="Hours"
-                      className="sm:col-span-2 rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                      className="sm:col-span-2 rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                     />
                     <input
                       value={line.hourly_rate_usd}
@@ -520,7 +519,7 @@ export function SolutionPrepView({
                         )
                       }
                       placeholder="Rate USD"
-                      className="sm:col-span-3 rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                      className="sm:col-span-3 rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                     />
                     <label className="sm:col-span-2 flex items-center gap-1.5 text-xs text-ink-secondary">
                       <input
@@ -548,13 +547,13 @@ export function SolutionPrepView({
                 ))}
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 border-t border-border-hairline pt-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 border-t border-border-default pt-4">
                 <label className="text-xs">
                   <span className="text-ink-muted block mb-1">Fringe %</span>
                   <input
                     value={fringePct}
                     onChange={(e) => setFringePct(e.target.value)}
-                    className="w-full rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                    className="w-full rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                   />
                 </label>
                 <label className="text-xs">
@@ -562,7 +561,7 @@ export function SolutionPrepView({
                   <input
                     value={overheadPct}
                     onChange={(e) => setOverheadPct(e.target.value)}
-                    className="w-full rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                    className="w-full rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                   />
                 </label>
                 <label className="text-xs">
@@ -570,7 +569,7 @@ export function SolutionPrepView({
                   <input
                     value={gaPct}
                     onChange={(e) => setGaPct(e.target.value)}
-                    className="w-full rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                    className="w-full rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                   />
                 </label>
                 <label className="text-xs">
@@ -578,7 +577,7 @@ export function SolutionPrepView({
                   <input
                     value={contingencyPct}
                     onChange={(e) => setContingencyPct(e.target.value)}
-                    className="w-full rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                    className="w-full rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                   />
                 </label>
                 <label className="text-xs">
@@ -586,7 +585,7 @@ export function SolutionPrepView({
                   <input
                     value={targetMarginPct}
                     onChange={(e) => setTargetMarginPct(e.target.value)}
-                    className="w-full rounded border border-border-hairline px-2 py-1.5 text-xs font-mono"
+                    className="w-full rounded border border-border-default px-2 py-1.5 text-xs font-mono"
                   />
                 </label>
               </div>

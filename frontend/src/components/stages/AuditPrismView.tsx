@@ -70,8 +70,9 @@ export function AuditPrismView() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="Governance · Immutable SHA-256 Audit Trail & PRISM State"
-        subtitle="Cryptographically chained decision logs, verified source facts, and convergence-guarded derived assessments."
+        eyebrow="Governance · Cryptographic Audit"
+        title="Immutable SHA-256 Audit Chain & PRISM State"
+        description="Cryptographically chained decision logs, verified source facts, and convergence-guarded derived assessments."
         actions={
           <Button onClick={handleVerifyChain} disabled={verifying}>
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -99,7 +100,7 @@ export function AuditPrismView() {
               ? `SHA-256 Audit Chain Verified: ${verifyResult.checked_count} records intact from GENESIS.`
               : `Chain break detected at ${verifyResult.broken_record_id}: ${verifyResult.reason ?? "hash mismatch"}`}
           </span>
-          <Badge tone={verifyResult.valid ? "success" : "danger"}>
+          <Badge tone={verifyResult.valid ? "green" : "red"}>
             {verifyResult.valid ? "CHAIN VALID" : "BROKEN"}
           </Badge>
         </div>
@@ -118,14 +119,14 @@ export function AuditPrismView() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-border-hairline text-ink-muted">
+              <tr className="border-b border-border-default text-ink-muted">
                 <th className="py-2 pr-3 font-medium">Action</th>
                 <th className="py-2 pr-3 font-medium">Entity</th>
                 <th className="py-2 pr-3 font-medium">Named Rule</th>
                 <th className="py-2 font-medium">Record SHA-256</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border-hairline">
+            <tbody className="divide-y divide-border-default">
               {records.map((rec) => (
                 <tr key={rec.id}>
                   <td className="py-2 pr-3 font-medium text-ink-primary">{rec.action}</td>
@@ -148,10 +149,10 @@ export function AuditPrismView() {
           </h2>
           <div className="space-y-2 max-h-80 overflow-y-auto">
             {facts.map((f) => (
-              <div key={f.id} className="rounded border border-border-hairline p-2.5 text-xs">
+              <div key={f.id} className="rounded border border-border-default p-2.5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-mono font-medium text-ink-primary">{f.fact_key}</span>
-                  <Badge tone="info">{f.fact_class}</Badge>
+                  <Badge tone="blue">{f.fact_class}</Badge>
                 </div>
                 <div className="text-[11px] text-ink-muted mt-1">
                   {f.authority_status} · {f.content_sha256.slice(0, 16)}...
@@ -167,7 +168,7 @@ export function AuditPrismView() {
           </h2>
           <div className="space-y-2 max-h-80 overflow-y-auto">
             {assessments.map((a) => (
-              <div key={a.id} className="rounded border border-border-hairline p-2.5 text-xs">
+              <div key={a.id} className="rounded border border-border-default p-2.5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-medium text-ink-primary">{a.assessment_type}</span>
                   {a.convergence_branch && <Badge tone="neutral">{a.convergence_branch}</Badge>}

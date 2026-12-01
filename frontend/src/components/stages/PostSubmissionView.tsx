@@ -179,14 +179,15 @@ export function PostSubmissionView({
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="Stage 8 · Post-Submission Tracking & Deliverables KG Feedback"
-        subtitle="Log manual government portal submission receipts, track clarifications/awards, and feed accepted deliverables back into the Company Knowledge Graph."
+        eyebrow="Stage 8 · Post-Submission"
+        title="Submission Receipts, Events & Deliverables KG Feedback"
+        description="Log manual government portal submission receipts, track clarifications/awards, and feed accepted deliverables back into the Company Knowledge Graph."
         actions={
           pursuits.length > 0 ? (
             <select
               value={activePursuitId ?? ""}
               onChange={(e) => onSelectPursuit(e.target.value)}
-              className="rounded-lg border border-border-hairline bg-surface px-3 py-1.5 text-xs text-ink-primary"
+              className="rounded-lg border border-border-default bg-surface px-3 py-1.5 text-xs text-ink-primary"
             >
               {pursuits.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -219,7 +220,7 @@ export function PostSubmissionView({
           {/* Manual Submission Receipt Logger */}
           <SurfaceCard className="space-y-4">
             <div className="flex items-center gap-2">
-              <ClipboardCheck className="h-4 w-4 text-accent-blue" />
+              <ClipboardCheck className="h-4 w-4 text-[#1D4ED8]" />
               <h2 className="text-sm font-semibold text-ink-primary">
                 Manual Portal Submission Receipt
               </h2>
@@ -230,37 +231,37 @@ export function PostSubmissionView({
                   value={portalName}
                   onChange={(e) => setPortalName(e.target.value)}
                   placeholder="Portal (e.g. SAM.gov)"
-                  className="rounded border border-border-hairline px-2.5 py-1.5"
+                  className="rounded border border-border-default px-2.5 py-1.5"
                 />
                 <input
                   value={confirmationNo}
                   onChange={(e) => setConfirmationNo(e.target.value)}
                   placeholder="Confirmation # (e.g. SAM-2026-9918)"
                   required
-                  className="rounded border border-border-hairline px-2.5 py-1.5 font-mono"
+                  className="rounded border border-border-default px-2.5 py-1.5 font-mono"
                 />
               </div>
               <input
                 value={receiptNotes}
                 onChange={(e) => setReceiptNotes(e.target.value)}
                 placeholder="Submission notes (submitted manually by human officer)"
-                className="w-full rounded border border-border-hairline px-2.5 py-1.5"
+                className="w-full rounded border border-border-default px-2.5 py-1.5"
               />
-              <Button type="submit" size="sm" data-testid="log-receipt-btn">
+              <Button type="submit" data-testid="log-receipt-btn">
                 Log Manual Submission Receipt
               </Button>
             </form>
 
             {receipts.length > 0 && (
-              <div className="space-y-2 pt-2 border-t border-border-hairline">
+              <div className="space-y-2 pt-2 border-t border-border-default">
                 {receipts.map((r) => (
                   <div
                     key={r.id}
-                    className="rounded-lg border border-border-hairline p-2.5 text-xs space-y-1"
+                    className="rounded-lg border border-border-default p-2.5 text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-ink-primary">{r.portal_name}</span>
-                      <Badge tone="success">{r.confirmation_number}</Badge>
+                      <Badge tone="green">{r.confirmation_number}</Badge>
                     </div>
                     <div className="font-mono text-[11px] text-ink-muted break-all">
                       bundle_sha256: {r.bundle_sha256}
@@ -274,7 +275,7 @@ export function PostSubmissionView({
           {/* Post-Submission Events */}
           <SurfaceCard className="space-y-4">
             <div className="flex items-center gap-2">
-              <Award className="h-4 w-4 text-accent-blue" />
+              <Award className="h-4 w-4 text-[#1D4ED8]" />
               <h2 className="text-sm font-semibold text-ink-primary">
                 Clarifications, Amendments &amp; Award Events
               </h2>
@@ -284,7 +285,7 @@ export function PostSubmissionView({
                 <select
                   value={eventType}
                   onChange={(e) => setEventType(e.target.value)}
-                  className="rounded border border-border-hairline px-2.5 py-1.5"
+                  className="rounded border border-border-default px-2.5 py-1.5"
                 >
                   <option value="clarification">clarification</option>
                   <option value="amendment">amendment</option>
@@ -297,31 +298,31 @@ export function PostSubmissionView({
                   onChange={(e) => setEventTitle(e.target.value)}
                   placeholder="Event title"
                   required
-                  className="sm:col-span-2 rounded border border-border-hairline px-2.5 py-1.5"
+                  className="sm:col-span-2 rounded border border-border-default px-2.5 py-1.5"
                 />
               </div>
               <input
                 value={eventDetails}
                 onChange={(e) => setEventDetails(e.target.value)}
                 placeholder="Details..."
-                className="w-full rounded border border-border-hairline px-2.5 py-1.5"
+                className="w-full rounded border border-border-default px-2.5 py-1.5"
               />
-              <Button type="submit" size="sm" variant="secondary">
+              <Button type="submit" variant="outline">
                 <Plus className="h-3.5 w-3.5" />
                 Record Event
               </Button>
             </form>
 
             {events.length > 0 && (
-              <div className="space-y-2 pt-2 border-t border-border-hairline">
+              <div className="space-y-2 pt-2 border-t border-border-default">
                 {events.map((ev) => (
                   <div
                     key={ev.id}
-                    className="rounded-lg border border-border-hairline p-2.5 text-xs"
+                    className="rounded-lg border border-border-default p-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-ink-primary">{ev.title}</span>
-                      <Badge tone={ev.event_type === "award" ? "success" : "info"}>
+                      <Badge tone={ev.event_type === "award" ? "green" : "blue"}>
                         {ev.event_type}
                       </Badge>
                     </div>
@@ -350,21 +351,21 @@ export function PostSubmissionView({
                 onChange={(e) => setDelivTitle(e.target.value)}
                 placeholder="Deliverable title (e.g. Zero-Trust ATO Package)"
                 required
-                className="sm:col-span-5 rounded border border-border-hairline px-2.5 py-1.5"
+                className="sm:col-span-5 rounded border border-border-default px-2.5 py-1.5"
               />
               <input
                 value={milestoneCode}
                 onChange={(e) => setMilestoneCode(e.target.value)}
                 placeholder="M-01"
-                className="sm:col-span-2 rounded border border-border-hairline px-2.5 py-1.5 font-mono"
+                className="sm:col-span-2 rounded border border-border-default px-2.5 py-1.5 font-mono"
               />
               <input
                 value={delivValue}
                 onChange={(e) => setDelivValue(e.target.value)}
                 placeholder="Value USD"
-                className="sm:col-span-3 rounded border border-border-hairline px-2.5 py-1.5 font-mono"
+                className="sm:col-span-3 rounded border border-border-default px-2.5 py-1.5 font-mono"
               />
-              <Button type="submit" size="sm" className="sm:col-span-2">
+              <Button type="submit" className="sm:col-span-2">
                 Add Deliverable
               </Button>
             </form>
@@ -373,7 +374,7 @@ export function PostSubmissionView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-border-hairline text-ink-muted">
+                    <tr className="border-b border-border-default text-ink-muted">
                       <th className="py-2 pr-3 font-medium">Milestone</th>
                       <th className="py-2 pr-3 font-medium">Deliverable</th>
                       <th className="py-2 pr-3 font-medium">Value USD</th>
@@ -381,7 +382,7 @@ export function PostSubmissionView({
                       <th className="py-2 font-medium">KG Feedback</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border-hairline">
+                  <tbody className="divide-y divide-border-default">
                     {deliverables.map((d) => (
                       <tr key={d.id}>
                         <td className="py-2 pr-3 font-mono">{d.milestone_code}</td>
@@ -393,7 +394,7 @@ export function PostSubmissionView({
                           <select
                             value={d.status}
                             onChange={(e) => handleUpdateDeliverable(d.id, e.target.value)}
-                            className="rounded border border-border-hairline bg-surface px-2 py-1 text-xs"
+                            className="rounded border border-border-default bg-surface px-2 py-1 text-xs"
                           >
                             <option value="planned">planned</option>
                             <option value="in_progress">in_progress</option>
@@ -403,7 +404,7 @@ export function PostSubmissionView({
                         </td>
                         <td className="py-2">
                           {d.fed_back_to_kg ? (
-                            <Badge tone="success">FED TO KG</Badge>
+                            <Badge tone="green">FED TO KG</Badge>
                           ) : (
                             <Badge tone="neutral">Pending acceptance</Badge>
                           )}
