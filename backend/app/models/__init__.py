@@ -23,6 +23,7 @@ from app.models.prism import (
     FactClassEnum,
     PrismFact,
 )
+from app.models.pursuit import Pursuit, PursuitStageEnum
 from app.models.user import RoleEnum, User, Workspace, WorkspaceMembership
 
 __all__ = [
@@ -43,6 +44,8 @@ __all__ = [
     "OpportunityAttachment",
     "OpportunityVersion",
     "PrismFact",
+    "Pursuit",
+    "PursuitStageEnum",
     "RoleEnum",
     "SourceMonitorConfig",
     "User",
