@@ -140,3 +140,91 @@ class ProposalPackage(Base, UUIDMixin, TimestampMixin):
     )
     lock_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
     audit_record_id: Mapped[uuid.UUID | None] = mapped_column(GUID(), nullable=True)
+
+
+class SubmissionReceipt(Base, UUIDMixin, TimestampMixin):
+    """Human-logged manual portal submission receipt (Bid Base never auto-submits)."""
+
+    __tablename__ = "submission_receipts"
+
+    pursuit_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("pursuits.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    workspace_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("workspaces.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    portal_name: Mapped[str] = mapped_column(
+        String(64), default="SAM.gov", nullable=False
+    )
+    confirmation_number: Mapped[str] = mapped_column(String(128), nullable=False)
+    submitted_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    submitted_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        GUID(), nullable=True
+    )
+    bundle_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+
+class PostSubmissionEvent(Base, UUIDMixin, TimestampMixin):
+    """Stage 8 post-submission tracking event (amendments, Q&A, award status)."""
+
+    __tablename__ = "post_submission_events"
+
+    pursuit_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("pursuits.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    workspace_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("workspaces.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    details: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    event_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    metadata_json: Mapped[dict[str, Any]] = mapped_column(
+        JSON, default=dict, nullable=False
+    )
+
+
+class ContractDeliverable(Base, UUIDMixin, TimestampMixin):
+    """Stage 8 won-contract deliverable feeding back into Company Knowledge Graph."""
+
+    __tablename__ = "contract_deliverables"
+
+    pursuit_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("pursuits.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    workspace_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("workspaces.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    milestone_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    due_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    status: Mapped[str] = mapped_column(String(32), default="planned", nullable=False)
+    deliverable_value_usd: Mapped[Decimal | None] = mapped_column(
+        Numeric(18, 2), nullable=True
+    )
+    fed_back_to_kg: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False
+    )

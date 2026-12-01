@@ -23,6 +23,14 @@ from app.models.prism import (
     FactClassEnum,
     PrismFact,
 )
+from app.models.proposal import (
+    ContractDeliverable,
+    PostSubmissionEvent,
+    ProposalPackage,
+    SolutionPlan,
+    SolutionRequirement,
+    SubmissionReceipt,
+)
 from app.models.pursuit import Pursuit, PursuitStageEnum
 from app.models.user import RoleEnum, User, Workspace, WorkspaceMembership
 
@@ -33,6 +41,7 @@ __all__ = [
     "CompanyCapability",
     "CompanyCertification",
     "CompanyProfile",
+    "ContractDeliverable",
     "DerivedAssessment",
     "EvidenceDocument",
     "FactClassEnum",
@@ -43,11 +52,16 @@ __all__ = [
     "Opportunity",
     "OpportunityAttachment",
     "OpportunityVersion",
+    "PostSubmissionEvent",
     "PrismFact",
+    "ProposalPackage",
     "Pursuit",
     "PursuitStageEnum",
     "RoleEnum",
+    "SolutionPlan",
+    "SolutionRequirement",
     "SourceMonitorConfig",
+    "SubmissionReceipt",
     "User",
     "Workspace",
     "WorkspaceMembership",
