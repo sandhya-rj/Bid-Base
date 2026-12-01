@@ -133,7 +133,8 @@ def generate_cited_proposal_package(
             f"- **Exact Decimal Cost Rollup:** Total Cost `${solution_plan.total_cost_usd}`, "
             f"Target Price `${solution_plan.target_price_usd}`, "
             f"Margin `{solution_plan.actual_margin_pct}%`, "
-            f"FAR 52.219-14 Compliant: `{solution_plan.far_52_219_14_compliant}`."
+            f"FAR 52.219-14 Compliant: `{solution_plan.far_52_219_14_compliant}`. "
+            f"[CIT:plan:{solution_plan.id}]"
         )
     else:
         impl_lines.append("- [GAP: complete Stage 5 Solution Plan & Decimal Costing]")
