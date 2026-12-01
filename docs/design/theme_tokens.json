@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "captured_at": "2026-12-01T10:57:30Z",
+    "brand_name": "Bid Base"
+  },
+  "colors": {
+    "canvas": "#FAF9F6",
+    "surface": "#FFFFFF",
+    "surface_subtle": "#F4F4F5",
+    "sidebar_bg": "#FAFAFA",
+    "border_default": "#E2E8F0",
+    "border_subtle": "#E5E7EB",
+    "text_primary": "#1C1917",
+    "text_secondary": "#475569",
+    "text_muted": "#64748B",
+    "primary_button_bg": "#1C1917",
+    "primary_button_text": "#FFFFFF",
+    "action_green_bg": "#15803D",
+    "action_green_text": "#FFFFFF",
+    "accent_orange": "#EA580C",
+    "pastels": {
+      "blue": { "fill": "#EFF6FF", "border": "#BFDBFE", "text": "#1D4ED8" },
+      "green": { "fill": "#F0FDF4", "border": "#BBF7D0", "text": "#15803D" },
+      "orange": { "fill": "#FFF7ED", "border": "#FED7AA", "text": "#C2410C" },
+      "purple": { "fill": "#FAF5FF", "border": "#E9D5FF", "text": "#7E22CE" },
+      "pink": { "fill": "#FFF1F2", "border": "#FECDD3", "text": "#BE123C" }
+    },
+    "status": {
+      "verified": "#15803D",
+      "warning": "#D97706",
+      "disqualified": "#B91C1C",
+      "escalated": "#7E22CE"
+    }
+  },
+  "typography": {
+    "font_sans": "Poppins, Inter, ui-sans-serif, system-ui, sans-serif",
+    "font_serif": "\"Playfair Display\", Georgia, serif",
+    "font_mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "scale": {
+      "page_title": { "size": "28px", "weight": "700", "line_height": "34px", "letter_spacing": "-0.02em" },
+      "section_title": { "size": "20px", "weight": "700", "line_height": "28px", "letter_spacing": "-0.025em" },
+      "card_title": { "size": "15px", "weight": "600", "line_height": "22px", "letter_spacing": "-0.01em" },
+      "body": { "size": "14px", "weight": "400", "line_height": "21px", "letter_spacing": "0em" },
+      "small": { "size": "12px", "weight": "500", "line_height": "18px", "letter_spacing": "0em" },
+      "label_uppercase": { "size": "10px", "weight": "700", "line_height": "14px", "letter_spacing": "0.1em" }
+    }
+  },
+  "layout": {
+    "sidebar_width": "240px",
+    "topbar_height": "60px",
+    "container_padding": "24px",
+    "card_padding": "20px",
+    "card_radius": "2px",
+    "button_radius": "2px",
+    "badge_radius": "2px",
+    "dotted_card_pattern": "radial-gradient(#CBD5E1 1px, transparent 1px)"
+  },
+  "shadows": {
+    "card": "0 1px 2px 0 rgba(28, 25, 23, 0.04)",
+    "card_hover": "0 10px 25px -5px rgba(28, 25, 23, 0.08), 0 4px 10px -6px rgba(28, 25, 23, 0.04)",
+    "modal": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+    "dropdown": "0 4px 12px rgba(28, 25, 23, 0.08)"
+  }
+}
