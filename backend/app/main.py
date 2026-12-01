@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.v1.auth import router as auth_router
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -43,3 +44,6 @@ async def health() -> dict[str, str]:
 async def health_v1() -> dict[str, str]:
     """Versioned API healthcheck endpoint."""
     return _health_payload()
+
+
+app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
