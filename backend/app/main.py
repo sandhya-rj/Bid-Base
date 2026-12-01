@@ -1,0 +1,45 @@
+"""FastAPI application entrypoint for Bid Base."""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.config import get_settings
+
+settings = get_settings()
+
+app = FastAPI(
+    title="Bid Base API",
+    version="0.1.0",
+    description="Supplier-side governed agentic procurement intelligence platform.",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def _health_payload() -> dict[str, str]:
+    return {
+        "status": "ok",
+        "service": "bidbase-backend",
+        "version": "0.1.0",
+    }
+
+
+@app.get("/health", tags=["health"])
+async def health() -> dict[str, str]:
+    """Root healthcheck endpoint."""
+    return _health_payload()
+
+
+@app.get(f"{settings.API_V1_PREFIX}/health", tags=["health"])
+async def health_v1() -> dict[str, str]:
+    """Versioned API healthcheck endpoint."""
+    return _health_payload()
