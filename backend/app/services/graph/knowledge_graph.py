@@ -17,6 +17,11 @@ from app.models.company import (
     EvidenceDocument,
 )
 from app.models.graph import KnowledgeEdge, KnowledgeNode
+from app.models.opportunity import (
+    Opportunity,
+    OpportunityAttachment,
+    OpportunityVersion,
+)
 
 
 async def upsert_node(
@@ -375,3 +380,123 @@ def find_impacted_nodes(
         return []
     lengths = nx.single_source_shortest_path_length(graph, node_id, cutoff=max_depth)
     return [nid for nid in lengths if nid != node_id]
+
+
+async def sync_opportunity_knowledge_graph(
+    db: AsyncSession,
+    opportunity: Opportunity,
+    latest_version: OpportunityVersion | None = None,
+    attachments: list[OpportunityAttachment] | None = None,
+) -> None:
+    """Synchronize Opportunity Knowledge Graph nodes and edges for a notice."""
+    ws_id = opportunity.workspace_id
+    scope = "opportunity"
+
+    opp_node = await upsert_node(
+        db,
+        workspace_id=ws_id,
+        graph_scope=scope,
+        node_type="opportunity",
+        external_key=opportunity.notice_id,
+        label=opportunity.title[:255],
+        properties={
+            "solicitation_number": opportunity.solicitation_number,
+            "status": opportunity.status,
+            "version_number": opportunity.version_number,
+            "response_deadline": (
+                opportunity.response_deadline.isoformat()
+                if opportunity.response_deadline
+                else None
+            ),
+        },
+    )
+
+    if opportunity.agency_name:
+        agency_node = await upsert_node(
+            db,
+            workspace_id=ws_id,
+            graph_scope=scope,
+            node_type="agency",
+            external_key=opportunity.agency_code or opportunity.agency_name[:128],
+            label=opportunity.agency_name[:255],
+        )
+        await upsert_edge(
+            db,
+            workspace_id=ws_id,
+            source_node_id=opp_node.id,
+            target_node_id=agency_node.id,
+            edge_type="POSTED_BY",
+        )
+
+    if opportunity.naics_code:
+        naics_node = await upsert_node(
+            db,
+            workspace_id=ws_id,
+            graph_scope=scope,
+            node_type="naics",
+            external_key=opportunity.naics_code,
+            label=f"NAICS {opportunity.naics_code}",
+        )
+        await upsert_edge(
+            db,
+            workspace_id=ws_id,
+            source_node_id=opp_node.id,
+            target_node_id=naics_node.id,
+            edge_type="REQUIRES_NAICS",
+        )
+
+    if opportunity.set_aside_code:
+        sa_node = await upsert_node(
+            db,
+            workspace_id=ws_id,
+            graph_scope=scope,
+            node_type="set_aside",
+            external_key=opportunity.set_aside_code,
+            label=opportunity.set_aside_label or opportunity.set_aside_code,
+        )
+        await upsert_edge(
+            db,
+            workspace_id=ws_id,
+            source_node_id=opp_node.id,
+            target_node_id=sa_node.id,
+            edge_type="SET_ASIDE",
+        )
+
+    if latest_version is not None and latest_version.version_number > 1:
+        am_node = await upsert_node(
+            db,
+            workspace_id=ws_id,
+            graph_scope=scope,
+            node_type="amendment",
+            external_key=f"{opportunity.notice_id}:v{latest_version.version_number}",
+            label=f"v{latest_version.version_number} ({latest_version.change_type})",
+            properties=latest_version.diff_summary_json,
+        )
+        await upsert_edge(
+            db,
+            workspace_id=ws_id,
+            source_node_id=opp_node.id,
+            target_node_id=am_node.id,
+            edge_type="AMENDED_BY",
+        )
+
+    for att in attachments or []:
+        att_node = await upsert_node(
+            db,
+            workspace_id=ws_id,
+            graph_scope=scope,
+            node_type="attachment",
+            external_key=str(att.id),
+            label=att.filename[:255],
+            properties={
+                "file_type": att.file_type,
+                "extract_status": att.extract_status,
+            },
+        )
+        await upsert_edge(
+            db,
+            workspace_id=ws_id,
+            source_node_id=opp_node.id,
+            target_node_id=att_node.id,
+            edge_type="HAS_ATTACHMENT",
+        )
