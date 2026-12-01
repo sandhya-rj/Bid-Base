@@ -101,23 +101,48 @@ async def verify_audit_chain(
     workspace_id: uuid.UUID,
 ) -> dict[str, Any]:
     """Verify the entire SHA-256 audit hash chain for a workspace."""
-    records = (
-        await db.execute(
-            select(ImmutableAuditRecord)
-            .where(ImmutableAuditRecord.workspace_id == workspace_id)
-            .order_by(ImmutableAuditRecord.created_at.asc(), ImmutableAuditRecord.id.asc())
+    records = list(
+        (
+            await db.execute(
+                select(ImmutableAuditRecord).where(
+                    ImmutableAuditRecord.workspace_id == workspace_id
+                )
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
+    if not records:
+        return {"valid": True, "checked_count": 0, "broken_record_id": None}
 
-    expected_prev = "GENESIS"
+    by_prev: dict[str, ImmutableAuditRecord] = {}
     for rec in records:
-        if rec.previous_hash != expected_prev:
+        if rec.previous_hash in by_prev:
             return {
                 "valid": False,
                 "checked_count": len(records),
                 "broken_record_id": str(rec.id),
-                "reason": "previous_hash_mismatch",
+                "reason": "forked_previous_hash",
             }
+        by_prev[rec.previous_hash] = rec
+
+    ordered: list[ImmutableAuditRecord] = []
+    cursor = "GENESIS"
+    while cursor in by_prev:
+        node = by_prev[cursor]
+        ordered.append(node)
+        cursor = node.record_sha256
+
+    if len(ordered) != len(records):
+        orphan = next(r for r in records if r not in ordered)
+        return {
+            "valid": False,
+            "checked_count": len(records),
+            "broken_record_id": str(orphan.id),
+            "reason": "previous_hash_mismatch",
+        }
+
+    for rec in ordered:
         recomputed = compute_audit_hash(
             workspace_id=rec.workspace_id,
             entity_type=rec.entity_type,
@@ -136,7 +161,6 @@ async def verify_audit_chain(
                 "broken_record_id": str(rec.id),
                 "reason": "record_sha256_mismatch",
             }
-        expected_prev = rec.record_sha256
 
     return {
         "valid": True,
