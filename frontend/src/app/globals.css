@@ -1,3 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bb-canvas: #FAF9F6;
+  --bb-surface: #FFFFFF;
+  --bb-surface-subtle: #F4F4F5;
+  --bb-sidebar-bg: #FAFAFA;
+  --bb-border-default: #E2E8F0;
+  --bb-border-subtle: #E5E7EB;
+  --bb-text-primary: #1C1917;
+  --bb-text-secondary: #475569;
+  --bb-text-muted: #64748B;
+  --bb-primary-btn-bg: #1C1917;
+  --bb-action-green-bg: #15803D;
+  --bb-accent-orange: #EA580C;
+}
+
+@layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .bb-label-uppercase {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tabular-nums-currency {
+    font-variant-numeric: tabular-nums;
+  }
+}
