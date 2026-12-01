@@ -3,7 +3,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.v1.audit import router as audit_router
 from app.api.v1.auth import router as auth_router
+from app.api.v1.company import router as company_router
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -47,3 +49,5 @@ async def health_v1() -> dict[str, str]:
 
 
 app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
+app.include_router(company_router, prefix=settings.API_V1_PREFIX)
+app.include_router(audit_router, prefix=settings.API_V1_PREFIX)
