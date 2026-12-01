@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display, Poppins } from "next/font/google";
+import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -39,7 +40,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable} ${playfair.variable}`}
     >
       <body className="bg-canvas text-ink-primary font-sans antialiased">
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
