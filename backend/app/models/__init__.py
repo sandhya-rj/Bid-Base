@@ -9,6 +9,14 @@ from app.models.company import (
     EvidenceDocument,
 )
 from app.models.graph import KnowledgeEdge, KnowledgeNode
+from app.models.opportunity import (
+    ApiRequestLog,
+    IngestionRun,
+    Opportunity,
+    OpportunityAttachment,
+    OpportunityVersion,
+    SourceMonitorConfig,
+)
 from app.models.prism import (
     AuthorityStatusEnum,
     DerivedAssessment,
@@ -18,6 +26,7 @@ from app.models.prism import (
 from app.models.user import RoleEnum, User, Workspace, WorkspaceMembership
 
 __all__ = [
+    "ApiRequestLog",
     "AuthorityStatusEnum",
     "Base",
     "CompanyCapability",
@@ -27,10 +36,15 @@ __all__ = [
     "EvidenceDocument",
     "FactClassEnum",
     "ImmutableAuditRecord",
+    "IngestionRun",
     "KnowledgeEdge",
     "KnowledgeNode",
+    "Opportunity",
+    "OpportunityAttachment",
+    "OpportunityVersion",
     "PrismFact",
     "RoleEnum",
+    "SourceMonitorConfig",
     "User",
     "Workspace",
     "WorkspaceMembership",

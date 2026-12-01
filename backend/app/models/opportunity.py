@@ -154,3 +154,103 @@ class OpportunityAttachment(Base, UUIDMixin, TimestampMixin):
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     opportunity: Mapped["Opportunity"] = relationship(back_populates="attachments")
+
+
+class SourceMonitorConfig(Base, UUIDMixin, TimestampMixin):
+    """Per-workspace SAM.gov monitoring configuration and resume state."""
+
+    __tablename__ = "source_monitor_configs"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "source_name", name="uq_workspace_source"),
+    )
+
+    workspace_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("workspaces.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    source_name: Mapped[str] = mapped_column(
+        String(64), default="sam_gov", nullable=False
+    )
+    mode: Mapped[str] = mapped_column(String(32), default="auto", nullable=False)
+    naics_filters: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    keyword_filters: Mapped[list[str]] = mapped_column(
+        JSON, default=list, nullable=False
+    )
+    set_aside_filters: Mapped[list[str]] = mapped_column(
+        JSON, default=list, nullable=False
+    )
+    posted_days_back: Mapped[int] = mapped_column(Integer, default=30, nullable=False)
+    daily_quota_limit: Mapped[int] = mapped_column(
+        Integer, default=1000, nullable=False
+    )
+    max_records_per_sync: Mapped[int] = mapped_column(
+        Integer, default=25, nullable=False
+    )
+    is_enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    last_sync_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_sync_status: Mapped[str] = mapped_column(
+        String(32), default="never_run", nullable=False
+    )
+    last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resume_cursor_json: Mapped[dict[str, Any]] = mapped_column(
+        JSON, default=dict, nullable=False
+    )
+
+
+class IngestionRun(Base, UUIDMixin, TimestampMixin):
+    """Telemetry record for each scheduled or on-demand ingestion run."""
+
+    __tablename__ = "ingestion_runs"
+
+    workspace_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("workspaces.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    source_name: Mapped[str] = mapped_column(String(64), nullable=False)
+    mode: Mapped[str] = mapped_column(String(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), default="running", nullable=False)
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    notices_seen: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    notices_new: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    notices_updated: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    amendments_detected: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False
+    )
+    attachments_fetched: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False
+    )
+    requests_spent: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    cursor_json: Mapped[dict[str, Any]] = mapped_column(
+        JSON, default=dict, nullable=False
+    )
+
+
+class ApiRequestLog(Base, UUIDMixin, TimestampMixin):
+    """Per-request quota accounting log for external SAM.gov API calls."""
+
+    __tablename__ = "api_request_logs"
+
+    workspace_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(),
+        ForeignKey("workspaces.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    source_name: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    endpoint: Mapped[str] = mapped_column(String(255), nullable=False)
+    status_code: Mapped[int] = mapped_column(Integer, nullable=False)
+    requested_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), index=True, nullable=False
+    )
