@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { clsx } from "clsx";
 import {
   Activity,
@@ -10,6 +11,7 @@ import {
   FileCheck2,
   Layers,
   LogOut,
+  Network,
   Send,
   ShieldCheck,
 } from "lucide-react";
@@ -120,6 +122,16 @@ export function AppShell({
                       </button>
                     );
                   })}
+                  {group.label === "Organization" ? (
+                    <Link
+                      href="/graph"
+                      data-testid="nav-graph-alone"
+                      className="w-full flex items-center gap-2.5 rounded-btn px-2.5 py-2 text-left text-[13px] font-medium text-ink-secondary hover:bg-surface hover:text-ink-primary transition-colors"
+                    >
+                      <Network className="h-4 w-4 shrink-0" />
+                      <span className="truncate">Knowledge Graph</span>
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             ))}

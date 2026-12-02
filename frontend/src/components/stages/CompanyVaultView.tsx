@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { UploadCloud } from "lucide-react";
+import Link from "next/link";
+import { Maximize2, UploadCloud } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError, apiAuth, apiCompany } from "@/lib/api";
 import type {
@@ -614,7 +615,15 @@ export function CompanyVaultView() {
       {/* Knowledge Graph & RBAC Team */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <SurfaceCard dotted accent="purple">
-          <div className="bb-label-uppercase text-ink-muted">Company Knowledge Graph</div>
+          <div className="flex items-center justify-between gap-2">
+            <div className="bb-label-uppercase text-ink-muted">Company Knowledge Graph</div>
+            <Link href="/graph" data-testid="open-graph-alone-btn">
+              <Button variant="outline" className="px-2.5 py-1 text-[10px]">
+                <Maximize2 className="h-3 w-3" />
+                Open Graph Alone
+              </Button>
+            </Link>
+          </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {graph?.nodes.map((n) => (
               <Badge key={n.id} tone="blue">
