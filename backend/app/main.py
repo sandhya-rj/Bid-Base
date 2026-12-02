@@ -7,6 +7,7 @@ from app.api.v1.audit import router as audit_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.company import router as company_router
 from app.api.v1.ingestion import router as ingestion_router
+from app.api.v1.kg import router as kg_router
 from app.api.v1.matching import router as matching_router
 from app.api.v1.onboarding import router as onboarding_router
 from app.api.v1.opportunities import router as opportunities_router
@@ -62,6 +63,7 @@ async def health_v1() -> dict[str, str]:
 app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
 app.include_router(company_router, prefix=settings.API_V1_PREFIX)
 app.include_router(onboarding_router, prefix=settings.API_V1_PREFIX)
+app.include_router(kg_router, prefix=settings.API_V1_PREFIX)
 app.include_router(audit_router, prefix=settings.API_V1_PREFIX)
 app.include_router(ingestion_router, prefix=settings.API_V1_PREFIX)
 app.include_router(opportunities_router, prefix=settings.API_V1_PREFIX)
