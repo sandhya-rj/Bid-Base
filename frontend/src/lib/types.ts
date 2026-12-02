@@ -441,3 +441,324 @@ export interface DerivedAssessment {
   created_by_agent: string;
   created_at: string;
 }
+
+export interface OnboardingSession {
+  id: string;
+  workspace_id: string;
+  current_stage: number;
+  completed_stages_json: number[];
+  status: string;
+  enrichment_pending_json: Record<string, unknown>;
+  enrichment_confirmed_at: string | null;
+  launched_at: string | null;
+}
+
+export interface EnrichmentResult {
+  source: string;
+  retrieved_at: string;
+  requires_confirmation: boolean;
+  fields: {
+    legal_name: string;
+    uei: string | null;
+    uei_format_valid: boolean;
+    cage_code: string | null;
+    cage_format_valid: boolean;
+    sam_status: string;
+    sam_expiry_date: string | null;
+    incorporation_state: string | null;
+    naics_resolved: Array<{ code: string; label: string }>;
+  };
+}
+
+export interface EnterpriseReadiness {
+  workspace_id: string;
+  profile_completeness_pct: number;
+  legal_identity_verification: "VERIFIED" | "PARTIAL" | "UNVERIFIED";
+  legal_identity_checks: {
+    uei_valid: boolean;
+    cage_valid: boolean;
+    sam_active: boolean;
+    external_confirmed: boolean;
+  };
+  document_verification_coverage_pct: number;
+  evidence_backed_claim_coverage_pct: number;
+  deterministic_compliance_readiness: "PASS" | "WARN" | "FAIL";
+  compliance_rule_results: Array<{
+    rule_code: string;
+    rule_name: string;
+    status: "PASS" | "WARN" | "FAIL";
+    detail: string;
+  }>;
+  expiry_warnings: Array<{
+    entity_type: string;
+    name: string;
+    expiry_date: string;
+    days_remaining: number;
+    severity: string;
+  }>;
+  unresolved_conflicts_and_ambiguities_count: number;
+  open_conflicts_count: number;
+  pending_entity_resolutions_count: number;
+  counts: Record<string, number>;
+}
+
+export interface LegalEntity {
+  id: string;
+  workspace_id: string;
+  company_id: string;
+  entity_role: "company" | "parent_company" | "subsidiary" | "joint_venture" | "affiliate";
+  legal_name: string;
+  dba_names_json: string[];
+  uei: string | null;
+  cage_code: string | null;
+  incorporation_state: string | null;
+  incorporation_country: string;
+  sam_status: string;
+  sam_expiry_date: string | null;
+  parent_entity_id: string | null;
+  verification_status: string;
+  source_attribution: string;
+  archived_at: string | null;
+}
+
+export interface CompanyAddress {
+  id: string;
+  address_type: "headquarters" | "mailing" | "physical_delivery" | "branch";
+  line1: string;
+  line2: string | null;
+  city: string;
+  state: string;
+  postal_code: string;
+  country: string;
+  is_primary: boolean;
+  archived_at: string | null;
+}
+
+export interface OwnershipRecord {
+  id: string;
+  owner_name: string;
+  owner_type: "individual" | "corporate" | "trust" | "pe_fund";
+  ownership_pct: string;
+  is_controlling: boolean;
+  citizenship_or_jurisdiction: string | null;
+  archived_at: string | null;
+}
+
+export interface CompanyClassification {
+  id: string;
+  classification_type: "NAICS" | "PSC" | "SET_ASIDE";
+  code: string;
+  label: string;
+  is_primary: boolean;
+  issuing_authority: string | null;
+  effective_date: string | null;
+  expiry_date: string | null;
+  archived_at: string | null;
+}
+
+export interface FinancialRecord {
+  id: string;
+  fiscal_year: number;
+  annual_revenue_usd: string;
+  net_worth_usd: string;
+  bonding_limit_usd: string;
+  credit_line_usd: string;
+  employee_headcount: number;
+  is_audited: boolean;
+  evidence_document_id: string | null;
+  provenance_page: number | null;
+  provenance_span: string | null;
+  archived_at: string | null;
+}
+
+export interface CompanyOffering {
+  id: string;
+  name: string;
+  offering_type: "product" | "service" | "saas" | "labor_category";
+  description: string;
+  naics_codes_json: string[];
+  psc_codes_json: string[];
+  evidence_document_id: string | null;
+  archived_at: string | null;
+}
+
+export interface CompanyPersonnel {
+  id: string;
+  full_name: string;
+  title: string;
+  role_category: string;
+  clearance_level: string | null;
+  years_experience: number;
+  credentials_json: string[];
+  email: string | null;
+  archived_at: string | null;
+}
+
+export interface PastPerformanceRecord {
+  id: string;
+  project_title: string;
+  contract_number: string;
+  agency_name: string;
+  role: "prime" | "subcontractor" | "mentor_protege" | "joint_venture";
+  contract_value_usd: string;
+  period_start: string | null;
+  period_end: string | null;
+  cpars_rating: string | null;
+  naics_code: string | null;
+  scope_summary: string;
+  poc_name: string | null;
+  poc_email: string | null;
+  evidence_document_id: string | null;
+  provenance_page: number | null;
+  provenance_span: string | null;
+  archived_at: string | null;
+}
+
+export interface SubcontractorRecord {
+  id: string;
+  legal_name: string;
+  uei: string | null;
+  cage_code: string | null;
+  capability_role: string;
+  nda_signed: boolean;
+  ta_signed: boolean;
+  status: string;
+  archived_at: string | null;
+}
+
+export interface ComplianceRuleConfig {
+  id: string;
+  rule_code: string;
+  rule_name: string;
+  category: string;
+  is_enabled: boolean;
+  severity: "fail" | "warn";
+  config_json: Record<string, unknown>;
+}
+
+export interface CanonicalGraphNode {
+  id: string;
+  canonical_id: string;
+  graph_scope: string;
+  node_type: string;
+  external_key: string;
+  label: string;
+  aliases: string[];
+  original_mentions: string[];
+  properties: Record<string, unknown>;
+  document_id: string | null;
+  document_version: number;
+  page_number: number | null;
+  text_span: string | null;
+  bbox: Record<string, unknown> | null;
+  source_type: string;
+  confidence: string;
+  verification_status: string;
+  valid_from: string | null;
+  valid_to: string | null;
+  recorded_at: string | null;
+  superseded_by_id: string | null;
+}
+
+export interface CanonicalGraphEdge {
+  id: string;
+  source_node_id: string;
+  target_node_id: string;
+  edge_type: string;
+  weight: string;
+  properties: Record<string, unknown>;
+  document_id: string | null;
+  document_version: number;
+  page_number: number | null;
+  text_span: string | null;
+  source_type: string;
+  confidence: string;
+  verification_status: string;
+  valid_from: string | null;
+  valid_to: string | null;
+  recorded_at: string | null;
+  superseded_by_id: string | null;
+}
+
+export interface CanonicalGraphPayload {
+  nodes: CanonicalGraphNode[];
+  edges: CanonicalGraphEdge[];
+  node_count: number;
+  edge_count: number;
+  connected_components: number;
+}
+
+export interface EntityResolutionCandidate {
+  id: string;
+  source_node_id: string;
+  target_node_id: string;
+  entity_type: string;
+  match_probability: string;
+  feature_weights_json: Record<string, unknown>;
+  status: string;
+  resolution_action: string | null;
+  rationale: string | null;
+  resolved_at: string | null;
+}
+
+export interface KnowledgeConflict {
+  id: string;
+  conflict_type: string;
+  field_name: string;
+  left_node_id: string | null;
+  right_node_id: string | null;
+  left_value: string;
+  right_value: string;
+  left_provenance_json: Record<string, unknown>;
+  right_provenance_json: Record<string, unknown>;
+  status: string;
+  resolution_choice: string | null;
+  rationale: string | null;
+  resolved_at: string | null;
+}
+
+export interface GraphQualityMetrics {
+  document_processing_coverage_pct: number;
+  entity_resolution_precision_pct: number;
+  duplicate_reduction_rate_pct: number;
+  relationship_validation_accuracy_pct: number;
+  orphaned_entities_count: number;
+  missing_provenance_rate_pct: number;
+  disconnected_components_count: number;
+  unresolved_ambiguous_identities_count: number;
+  open_conflicts_count: number;
+  active_node_count: number;
+  active_edge_count: number;
+}
+
+export interface GraphRagResult {
+  question: string;
+  summary: string;
+  proof_paths: Array<{
+    seed_node_id: string;
+    seed_label: string;
+    seed_type: string;
+    hops: Array<{
+      source_id: string;
+      source_label: string;
+      source_type: string;
+      edge_type: string;
+      target_id: string;
+      target_label: string;
+      target_type: string;
+      document_id: string | null;
+      page_number: number | null;
+      text_span: string | null;
+    }>;
+  }>;
+  citations: Array<{
+    node_id: string;
+    node_type: string;
+    label: string;
+    document_id: string | null;
+    document_version: number;
+    page_number: number | null;
+    text_span: string | null;
+  }>;
+  neo4j_assisted: boolean;
+}
