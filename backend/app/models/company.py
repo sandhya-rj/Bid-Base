@@ -1,11 +1,11 @@
 """Company profile, evidence document vault, certification, and capability models."""
 
 import uuid
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, Date, ForeignKey, Numeric, String, Text
+from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import GUID, Base, EmbeddingVector, TimestampMixin, UUIDMixin
@@ -42,6 +42,10 @@ class CompanyProfile(Base, UUIDMixin, TimestampMixin):
     capabilities_summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
     geographies: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
     exclusion_flags: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    dba_names_json: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    clearance_level: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    delivery_capacity: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    employee_headcount: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     embedding: Mapped[list[float] | None] = mapped_column(
         EmbeddingVector(384),
         nullable=True,
@@ -95,6 +99,25 @@ class EvidenceDocument(Base, UUIDMixin, TimestampMixin):
     metadata_json: Mapped[dict[str, Any]] = mapped_column(
         JSON, default=dict, nullable=False
     )
+    version_number: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    superseded_by_id: Mapped[uuid.UUID | None] = mapped_column(GUID(), nullable=True)
+    is_current: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    is_encrypted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    page_count: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    ocr_applied: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    docling_artifact_json: Mapped[dict[str, Any]] = mapped_column(
+        JSON, default=dict, nullable=False
+    )
+    extracted_tables_json: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSON, default=list, nullable=False
+    )
+    extraction_status: Mapped[str] = mapped_column(
+        String(32), default="completed", nullable=False
+    )
+    archived_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    archive_reason: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     company: Mapped["CompanyProfile"] = relationship(back_populates="documents")
 
@@ -121,6 +144,17 @@ class CompanyCertification(Base, UUIDMixin, TimestampMixin):
     issued_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     expiry_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    scope: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    verification_status: Mapped[str] = mapped_column(
+        String(32), default="UNVERIFIED", nullable=False
+    )
+    provenance_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    provenance_span: Mapped[str | None] = mapped_column(Text, nullable=True)
+    superseded_by_id: Mapped[uuid.UUID | None] = mapped_column(GUID(), nullable=True)
+    archived_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    archive_reason: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     company: Mapped["CompanyProfile"] = relationship(back_populates="certifications")
 
@@ -149,6 +183,12 @@ class CompanyCapability(Base, UUIDMixin, TimestampMixin):
         Numeric(18, 2),
         nullable=True,
     )
+    provenance_page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    provenance_span: Mapped[str | None] = mapped_column(Text, nullable=True)
+    archived_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    archive_reason: Mapped[str | None] = mapped_column(String(255), nullable=True)
     embedding: Mapped[list[float] | None] = mapped_column(
         EmbeddingVector(384),
         nullable=True,
