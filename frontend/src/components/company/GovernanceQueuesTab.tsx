@@ -156,7 +156,7 @@ export function ComplianceRbacAuditTab({
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
-                await apiAuth.inviteMember(wsId, { email: invEmail, full_name: invName, password: invPass, role: invRole });
+                await apiAuth.addMember(wsId, { email: invEmail, full_name: invName, password: invPass, role: invRole });
                 setInvEmail("");
                 setInvName("");
                 setInvPass("");

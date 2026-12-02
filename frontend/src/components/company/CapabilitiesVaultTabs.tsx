@@ -61,7 +61,7 @@ export function CapabilitiesOfferingsTab({
               <option value="">Link Evidence...</option>
               {docs.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
             </select>
-            <Button variant="primary" onClick={async () => { if (!capName.trim()) return; await apiCompany.createCapability(wsId, { name: capName, category: "past_performance", description: capDesc, past_performance_value_usd: capValue || null, evidence_document_id: capDocId || null }); setCapName(""); setCapDesc(""); setCapValue(""); await onReload(); }}>Add</Button>
+            <Button variant="primary" onClick={async () => { if (!capName.trim()) return; await apiCompany.createCapability(wsId, { name: capName, category: "past_performance", description: capDesc, naics_codes: [], past_performance_value_usd: capValue || null, evidence_document_id: capDocId || null }); setCapName(""); setCapDesc(""); setCapValue(""); await onReload(); }}>Add</Button>
           </div>
         </div>
         <div className="space-y-1.5">
