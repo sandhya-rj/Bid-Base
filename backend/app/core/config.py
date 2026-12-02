@@ -26,7 +26,12 @@ class Settings(BaseSettings):
 
     REDIS_URL: str = "redis://localhost:6379/0"
 
+    NEO4J_URI: str = "bolt://localhost:7687"
+    NEO4J_USER: str = "neo4j"
+    NEO4J_PASSWORD: str = "bidbase_neo4j_dev"
+
     JWT_SECRET_KEY: str = "change-me-in-production-min-32-chars"
+    VAULT_ENCRYPTION_KEY: str = ""
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 480
 
