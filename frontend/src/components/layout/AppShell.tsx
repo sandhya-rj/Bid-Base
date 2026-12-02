@@ -14,6 +14,7 @@ import {
   Network,
   Send,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Badge, BidBaseLogo, Button } from "@/components/ui/Primitives";
@@ -123,14 +124,24 @@ export function AppShell({
                     );
                   })}
                   {group.label === "Organization" ? (
-                    <Link
-                      href="/graph"
-                      data-testid="nav-graph-alone"
-                      className="w-full flex items-center gap-2.5 rounded-btn px-2.5 py-2 text-left text-[13px] font-medium text-ink-secondary hover:bg-surface hover:text-ink-primary transition-colors"
-                    >
-                      <Network className="h-4 w-4 shrink-0" />
-                      <span className="truncate">Knowledge Graph</span>
-                    </Link>
+                    <>
+                      <Link
+                        href="/onboarding"
+                        data-testid="nav-onboarding"
+                        className="w-full flex items-center gap-2.5 rounded-btn px-2.5 py-2 text-left text-[13px] font-medium text-ink-secondary hover:bg-surface hover:text-ink-primary transition-colors"
+                      >
+                        <Sparkles className="h-4 w-4 shrink-0" />
+                        <span className="truncate">Guided Onboarding</span>
+                      </Link>
+                      <Link
+                        href="/graph"
+                        data-testid="nav-graph-alone"
+                        className="w-full flex items-center gap-2.5 rounded-btn px-2.5 py-2 text-left text-[13px] font-medium text-ink-secondary hover:bg-surface hover:text-ink-primary transition-colors"
+                      >
+                        <Network className="h-4 w-4 shrink-0" />
+                        <span className="truncate">Knowledge Graph</span>
+                      </Link>
+                    </>
                   ) : null}
                 </div>
               </div>
